@@ -1,0 +1,140 @@
+# 📈 Ý TƯỞNG WEB DEMO ĐẦU TƯ — "InvestLab" (tên tạm)
+
+> Tài liệu ý tưởng cho bài tập nhóm. Web demo đầu tư chứng khoán **Việt Nam**, giao diện **tối (dark mode)**, tiếng Việt, làm bằng **HTML/CSS/JS thuần + dữ liệu mô phỏng**. Điểm nhấn: dashboard realtime, tin tức, giá sau cổ tức, và **trình mô phỏng "What-if"**.
+
+---
+
+## ✅ Quyết định đã chốt
+- **Phạm vi:** chỉ cổ phiếu Việt Nam (HOSE / HNX).
+- **Trọng tâm chấm điểm:** giao diện đẹp, ấn tượng → ưu tiên số 1 là UI/UX.
+- **Kỹ thuật:** HTML + CSS + JavaScript thuần, **không cần backend**, dùng **dữ liệu mô phỏng** (mock data) → demo luôn mượt, không sợ rớt mạng.
+
+> 👉 Hệ quả quan trọng: vì là frontend thuần + mock data, mọi thứ "realtime" sẽ được **giả lập** (làm mới số liệu mỗi vài giây bằng JS), và phần tính toán What-if chạy trực tiếp trong trình duyệt. Điều này KHÔNG làm bài kém đi — nếu giao diện đủ đẹp và mượt, người xem khó phân biệt với hàng thật.
+
+---
+
+## 1. Tổng quan ý tưởng
+
+**InvestLab** mô phỏng một nền tảng đầu tư cá nhân, giúp người dùng:
+- Theo dõi thị trường & cổ phiếu (giả lập realtime).
+- Đọc tin tức tài chính + tin chính trị ảnh hưởng đến giá.
+- Xem giá đã điều chỉnh sau chia cổ tức.
+- Đặc biệt: **mô phỏng "Nếu tôi đầu tư..."** — so sánh các kịch bản xem cái nào lời hơn, qua giao diện hỏi–đáp.
+
+Định vị: công cụ **học tập + ra quyết định** cho nhà đầu tư cá nhân và sinh viên tài chính → câu chuyện thuyết trình rõ ràng, dễ ghi điểm.
+
+---
+
+## 2. 🎨 THIẾT KẾ GIAO DIỆN (phần quan trọng nhất — đầu tư mạnh vào đây)
+
+Vì bài chấm điểm thiên về giao diện, đây là phần cần làm kỹ nhất. Mục tiêu: nhìn vào là thấy **"chuyên nghiệp như Binance / TradingView"**.
+
+### 2.1. Bảng màu (dark theme)
+| Vai trò | Mã màu gợi ý |
+|---|---|
+| Nền chính | `#0B0E11` (đen ánh xanh) |
+| Nền thẻ/card | `#161A1E` |
+| Viền nhẹ | `#2A2F36` |
+| Chữ chính | `#EAECEF` |
+| Chữ phụ | `#848E9C` |
+| Tăng giá | `#00C087` (xanh lá) |
+| Giảm giá | `#F6465D` (đỏ) |
+| Màu nhấn thương hiệu | `#F0B90B` (vàng gold) hoặc `#3B82F6` (xanh dương) |
+
+> ⚠️ Quy ước VN: **xanh = tăng, đỏ = giảm** (ngược với phương Tây). Nhớ làm đúng để giảng viên thấy bạn hiểu thị trường.
+
+### 2.2. Bố cục & chi tiết tạo cảm giác "đắt tiền"
+- **Sidebar trái** thu gọn được, có icon → cảm giác app thật.
+- **Thanh ticker chạy ngang** trên cùng (VN-Index, VN30, top mã) trượt liên tục như bảng điện tử.
+- **Card bo góc nhẹ**, đổ bóng tinh tế, có hiệu ứng hover sáng lên.
+- **Số liệu nhảy có animation** (số tăng/giảm đếm mượt, ô flash xanh/đỏ khi giá đổi) → đây là chi tiết "ăn điểm" cực mạnh khi demo.
+- **Font chữ:** Inter / Roboto cho nội dung, **font monospace** (JetBrains Mono) cho cột giá để các con số thẳng hàng đẹp.
+- **Skeleton loading** (khung xám nhấp nháy khi tải) thay vì màn hình trắng → trông pro.
+- **Micro-interaction:** nút bấm có phản hồi, chuyển tab có hiệu ứng mượt.
+
+### 2.3. Thư viện hỗ trợ (vẫn là frontend thuần, chỉ nhúng qua CDN)
+- **Biểu đồ:** TradingView Lightweight Charts (đẹp & chuẩn ngành) hoặc Chart.js / ApexCharts.
+- **Icon:** Lucide / Font Awesome.
+- **Hiệu ứng số đếm:** CountUp.js. Animation: AOS hoặc CSS thuần.
+- **Heatmap:** vẽ bằng CSS Grid + JS (không cần thư viện nặng).
+
+---
+
+## 3. Các tính năng cốt lõi (bắt buộc có)
+
+### 3.1. Dashboard "realtime" (giả lập)
+- Chỉ số: VN-Index, VN30, HNX-Index, UPCOM — % thay đổi xanh/đỏ, tự đổi số mỗi vài giây.
+- Top tăng / Top giảm / Top thanh khoản.
+- **Heatmap thị trường:** ô to nhỏ theo vốn hoá, màu theo biến động — rất "ăn ảnh".
+- Watchlist cá nhân (mã yêu thích).
+
+### 3.2. Trang chi tiết cổ phiếu
+- Biểu đồ nến, chọn khung: 1D / 1W / 1M / 1Y / All.
+- Chỉ số: P/E, P/B, EPS, ROE, vốn hoá, khối lượng.
+- Lịch sự kiện: ngày GDKHQ, ngày trả cổ tức, ĐHCĐ.
+
+### 3.3. Giá điều chỉnh sau chia cổ tức ⭐ (điểm chuyên môn)
+- Giải thích trực quan: giá "tụt" ngày GDKHQ KHÔNG phải mất giá, mà do tách quyền nhận cổ tức/cổ phiếu thưởng.
+- Nút bật/tắt: **Giá gốc** ↔ **Giá điều chỉnh**.
+- Hiển thị công thức minh hoạ: giá điều chỉnh = giá gốc × hệ số điều chỉnh.
+- Là dữ liệu nền cho What-if (so sánh đúng phải dùng giá điều chỉnh + cổ tức).
+
+### 3.4. ⭐⭐ What-If Simulator (tính năng đinh)
+Giao diện hỏi–đáp (chatbox) hoặc form. Người dùng nhập kịch bản → web trả về so sánh + biểu đồ.
+
+**Ví dụ:** "Nếu tôi bỏ 100 triệu vào FPT vs VCB từ 01/2022 đến nay, cái nào lời hơn?"
+
+**Kết quả trả về:**
+- Bảng: tiền cuối kỳ, lãi/lỗ, % tổng lợi nhuận, CAGR.
+- Tách: lãi do tăng giá + lãi do cổ tức.
+- Biểu đồ đường: tài sản 2 kịch bản chồng nhau.
+- Rủi ro: mức giảm sâu nhất (max drawdown).
+- Kết luận bằng lời: "FPT lời hơn 23% nhưng biến động mạnh hơn..."
+
+**Các kịch bản nên có:**
+1. So sánh 2 mã (A vs B).
+2. Mua một lần vs đầu tư đều hằng tháng (DCA).
+3. Cổ phiếu vs gửi tiết kiệm / vàng / VN-Index.
+4. Tái đầu tư cổ tức vs rút ra tiêu.
+
+> 💡 Với frontend thuần: chuẩn bị sẵn mảng dữ liệu giá lịch sử (mock) cho ~5–10 mã, mọi phép tính (CAGR, drawdown, so sánh) làm bằng JS ngay trong trình duyệt — không cần backend.
+> 💡 Phần "chatbox hiểu câu hỏi tiếng Việt": ở mức demo có thể dùng form chọn (mã, số tiền, ngày) cho chắc ăn; nếu muốn "wow", nhúng gọi API AI từ JS để biến câu hỏi tự do thành tham số — nhưng nên có phương án form dự phòng.
+
+### 3.5. Tin tức + tin chính trị tác động cổ phiếu ⭐
+- Luồng tin (mock) cập nhật liên tục, lọc theo mã/ngành.
+- **Nhãn tác động:** mỗi tin gắn 🟢 Tích cực / 🔴 Tiêu cực / ⚪ Trung lập.
+- Khu "Chính trị & Vĩ mô": lãi suất, tỷ giá, chính sách thuế, nâng hạng thị trường (FTSE)... kèm "ngành hưởng lợi / chịu thiệt".
+- Click tin lớn → tô điểm thời điểm đó lên biểu đồ giá để thấy phản ứng thị trường.
+
+---
+
+## 4. Tính năng cộng điểm (nếu còn thời gian)
+1. **Danh mục ảo (Paper Trading):** mua bán bằng tiền ảo, theo dõi lãi/lỗ.
+2. **Bảng xếp hạng** giữa các thành viên lớp → tạo tương tác khi demo.
+3. **Cảnh báo giá** khi chạm ngưỡng.
+4. **Bộ lọc cổ phiếu (Screener):** P/E thấp, ROE cao, cổ tức đều...
+5. **Giải thích thuật ngữ khi hover** (P/E, beta, cổ tức...) → hợp thế mạnh sinh viên tài chính.
+6. **Nút xuất báo cáo** ra PDF/Word/Excel.
+
+---
+
+## 5. Chiến lược dữ liệu mô phỏng (mock data)
+- Tạo file `data.js` chứa: danh sách ~10 mã (FPT, VCB, HPG, VNM, MWG...), giá lịch sử, cổ tức, tin tức mẫu.
+- Có thể **lấy dữ liệu thật một lần** (từ thư viện vnstock / web tài chính) rồi lưu cứng thành mock → số liệu "thật" mà demo vẫn an toàn offline.
+- "Realtime" = dùng `setInterval` cộng/trừ ngẫu nhiên nhỏ vào giá mỗi 2–3 giây + flash màu.
+- Luôn có dữ liệu chạy offline → **không bao giờ rớt khi thuyết trình.**
+
+---
+
+---
+
+## 7. Lộ trình làm (MVP trước)
+**GĐ 1 — MVP:** Dashboard chỉ số + watchlist + biểu đồ 1 mã + What-if so sánh 2 mã (form).
+**GĐ 2 — Điểm nhấn:** Giá điều chỉnh cổ tức + tách lãi giá/cổ tức + animation số liệu.
+**GĐ 3 — Hoàn thiện:** Tin tức + nhãn tác động + khu chính trị + đánh bóng giao diện (chỗ ăn điểm nhất).
+
+---
+
+---
+
+*Hướng đã chốt: VN-only · UI-first · HTML/JS thuần + mock data. Sẵn sàng dựng prototype khi bạn muốn.*
